@@ -1,0 +1,6 @@
+{
+  "name": "Fluxo IA",
+  "description": "Gestão financeira conversacional com IA para registrar gastos, compras e vendas e acompanhar balanço, média mensal e lucro.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

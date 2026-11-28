@@ -1,0 +1,13 @@
+<resources>
+    <string name="app_name">Fluxo IA</string>
+    <string name="auth_headline">Seu balanço financeiro, contado como conversa</string>
+    <string name="auth_subheadline">Fale naturalmente o que você gastou, comprou ou vendeu. A IA organiza seu caixa, médias mensais e lucro real.</string>
+    <string name="sign_in_google">Entrar com Google</string>
+    <string name="nav_balance">Balanço</string>
+    <string name="nav_chat">Conversar</string>
+    <string name="nav_ledger">Extrato</string>
+    <string name="action_sign_out">Sair</string>
+    <string name="action_new_entry">Novo lançamento</string>
+    <string name="chat_input_hint">Ex: Vendi 3 bolos por 150 e gastei 42 no mercado...</string>
+    <string name="deep_thinking_badge">Pensamento Profundo • Gemini 4</string>
+</resources>

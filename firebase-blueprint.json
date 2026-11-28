@@ -1,0 +1,132 @@
+{
+  "entities": {
+    "FinancialTransaction": {
+      "title": "FinancialTransaction",
+      "description": "A user-logged financial entry representing a sale (SALE), purchase (PURCHASE), or expense (EXPENSE) used for monthly balance and profit tracking.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID matching the parent path userId."
+        },
+        "type": {
+          "type": "string",
+          "description": "Classification of the financial entry.",
+          "enum": ["SALE", "PURCHASE", "EXPENSE"]
+        },
+        "title": {
+          "type": "string",
+          "description": "Short description of the item, sale, purchase, or expense (1-100 chars)."
+        },
+        "category": {
+          "type": "string",
+          "description": "Category label such as Vendas, Mercadoria, Alimentação, Transporte, Operacional, Outros (1-40 chars)."
+        },
+        "amountCents": {
+          "type": "integer",
+          "description": "Positive monetary amount in integer cents (BRL centavos)."
+        },
+        "monthKey": {
+          "type": "string",
+          "description": "Ledger month identifier in YYYY-MM format."
+        },
+        "occurredAtMillis": {
+          "type": "integer",
+          "description": "Epoch milliseconds timestamp of when the transaction took place."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional additional context or AI-extracted detail (0-300 chars)."
+        },
+        "source": {
+          "type": "string",
+          "description": "Origin of the transaction entry.",
+          "enum": ["AI_CHAT", "MANUAL"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-assigned creation timestamp via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-assigned update timestamp via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "type",
+        "title",
+        "category",
+        "amountCents",
+        "monthKey",
+        "occurredAtMillis",
+        "source",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "A conversational turn between the user and the AI financial assistant.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID matching the parent path userId."
+        },
+        "role": {
+          "type": "string",
+          "description": "Message sender role.",
+          "enum": ["USER", "ASSISTANT"]
+        },
+        "text": {
+          "type": "string",
+          "description": "Natural language message text (1-8000 chars)."
+        },
+        "mode": {
+          "type": "string",
+          "description": "AI reasoning mode used for this message.",
+          "enum": ["STANDARD", "DEEP_THINKING"]
+        },
+        "linkedTransactionIds": {
+          "type": "array",
+          "description": "Optional bounded list (<= 10) of FinancialTransaction document IDs created by this message."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-assigned creation timestamp via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-assigned update timestamp via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "role",
+        "text",
+        "mode",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/transactions/{transactionId}": {
+      "schema": {
+        "$ref": "#/entities/FinancialTransaction"
+      },
+      "description": "User-scoped financial transactions ledger containing sales, purchases, and expenses."
+    },
+    "/users/{userId}/chatMessages/{messageId}": {
+      "schema": {
+        "$ref": "#/entities/ChatMessage"
+      },
+      "description": "User-scoped conversational history with the AI financial assistant."
+    }
+  }
+}
